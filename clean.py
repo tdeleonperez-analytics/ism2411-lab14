@@ -37,3 +37,7 @@ print()
 print(df.duplicated().sum())
 df = df.drop_duplicates()
 print(df.shape)
+
+print()
+#EXCERCISE 6: Describe
+print(df.describe())
