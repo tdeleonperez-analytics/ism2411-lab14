@@ -1,4 +1,7 @@
-
+#---REFLECTION QUESTIONS---
+#1) I think dropping feels most ambigious to me because you need to be certain and confident that the column/row you're dropping is what you need to be dropping. Otherwise, there is potential for data loss.
+#2) I think if someone who didn't understand coding looked at my comments they'd be able to figure out why I made the decision since I didn't do the opposite within my code nor did I use confusing/contradictory language
+#3) Everything came as a string, even values that aren't suppose to such as the unit_price
 
 import pandas as pd
 
@@ -41,3 +44,15 @@ print(df.shape)
 print()
 #EXCERCISE 6: Describe
 print(df.describe())
+#The minimum unit_price being -1774.99 seems very suspicious since I can't think of any item being sold at a negatice price. This could be due to an entry error or a return value that gave back something wrong. 
+#The quantity sold being 9999 is also an obvious outlier as it was a placeholder. 
+df = df[df['quantity_sold'] != 9999]
+#We drop the rows with quantity_sold = 9999 since they are just a placeholder
+
+print()
+#EXCERCISE 7: Save
+df.to_csv("data/clean_sales.csv", index=False)
+df2 = pd.read_csv("data/clean_sales.csv")
+print(df2.info())
+df2 = pd.read_csv("data/clean_sales.csv", parse_dates=["order_date"])
+print(df2.info())
